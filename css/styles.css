@@ -279,6 +279,10 @@ h2 {
   font-size: clamp(2.1rem, 4vw, 3.2rem);
 }
 
+#projects h2 {
+  max-width: none;
+}
+
 .lede {
   max-width: 42rem;
   margin-top: 1.25rem;
@@ -491,6 +495,10 @@ h2 {
   gap: 1rem;
 }
 
+.project-grid {
+  grid-template-columns: 1fr;
+}
+
 .skill-card,
 .project-card {
   padding: 1.25rem 1.25rem 1.15rem;
@@ -502,6 +510,134 @@ h2 {
 
 .project-card {
   border-top: 3px solid var(--copper);
+}
+
+.project-card.is-genai {
+  border-top-color: var(--accent);
+  background:
+    linear-gradient(180deg, rgba(12, 122, 94, 0.06), transparent 7rem),
+    var(--bg-elevated);
+}
+
+.genai-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 0 0 1.5rem;
+}
+
+.genai-map article {
+  min-width: 0;
+  padding: 1rem 1rem 0.95rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  border-top: 3px solid var(--accent);
+}
+
+.genai-map h3 {
+  margin-bottom: 0.4rem;
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.genai-map p:last-child {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 1.6rem;
+}
+
+.project-filters button {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.project-filters button.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.project-group + .project-group {
+  margin-top: 2rem;
+}
+
+.project-group-title {
+  margin-bottom: 0.9rem;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.project-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.project-card .project-badge {
+  margin-bottom: 0.85rem;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.project-card .project-lead {
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.arch-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.arch-steps li {
+  min-width: 0;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--bg-muted);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.arch-steps strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--accent-deep);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-card[hidden],
+.project-group[hidden] {
+  display: none;
 }
 
 .tags {
@@ -578,7 +714,7 @@ h2 {
 }
 
 .project-card h3 {
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.4rem;
   font-size: 1.85rem;
 }
 
@@ -586,9 +722,70 @@ h2 {
   color: var(--muted);
 }
 
+.project-status {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #f8ebe3;
+  color: var(--copper);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.project-detail {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.project-detail dt {
+  margin-bottom: 0.2rem;
+  color: var(--accent-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-detail dd {
+  color: var(--ink);
+}
+
+.project-flow {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow;
+}
+
+.project-flow li {
+  position: relative;
+  padding-left: 1.7rem;
+  counter-increment: flow;
+}
+
+.project-flow li::before {
+  content: counter(flow);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  width: 1.2rem;
+  color: var(--copper);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
 .project-card .tags,
 .project-card .text-link {
+  display: inline-flex;
   margin-top: 1rem;
+}
+
+.project-card .tags {
+  display: flex;
 }
 
 .edu-list,
@@ -701,6 +898,13 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+@media (max-width: 1100px) {
+  .genai-map,
+  .arch-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .nav-toggle {
     display: inline-flex;
@@ -743,6 +947,8 @@ button:focus-visible {
   .contact-panel,
   .skill-grid,
   .project-grid,
+  .genai-map,
+  .arch-steps,
   .stats,
   .personal,
   .role {

@@ -29,6 +29,28 @@
     }
   });
 
+  var filters = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".project-card"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".project-group"));
+
+  filters.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var value = button.getAttribute("data-filter");
+      filters.forEach(function (item) {
+        var active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      cards.forEach(function (card) {
+        card.hidden = value !== "all" && card.getAttribute("data-kind") !== value;
+      });
+      groups.forEach(function (group) {
+        var visible = group.querySelector(".project-card:not([hidden])");
+        group.hidden = !visible;
+      });
+    });
+  });
+
   if (!("IntersectionObserver" in window)) {
     return;
   }
